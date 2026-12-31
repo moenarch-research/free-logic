@@ -4,6 +4,8 @@
 
 First-order logic with terms that may fail to denote, in Lean 4 on top of Mathlib’s model theory.
 
+**[Tour with examples](https://moenarch-research.github.io/free-logic/)** · [all definitions and theorems](https://moenarch-research.github.io/free-logic/reference/)
+
 ## Contents
 
 | Module | What it covers |
@@ -49,6 +51,10 @@ In the negative variant an atomic formula is false if the value of one of its te
 Free variables are treated like names: their values need not exist.
 
 The deduction systems are proved sound. Completeness is not formalised.
+
+## Related work
+
+A search on GitHub for Lean projects on free logic, existence predicates, and inner and outer domains found no other formalisation. The file lists of [Foundation](https://github.com/FormalizedFormalLogic/Foundation), [CSLib](https://github.com/leanprover/cslib), [cslib-frontier](https://github.com/cslib-community/cslib-frontier), [linglib](https://github.com/linglib-community/linglib) and [formal-papers](https://github.com/google-deepmind/formal-papers) show no module on it either. Classical first-order logic is in Mathlib, and this library uses its signatures, terms and structures.
 
 ## Checks
 
