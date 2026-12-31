@@ -1,0 +1,26 @@
+name = "FreeLogic"
+version = "0.1.0"
+description = "First-order logic with terms that may fail to denote"
+keywords = ["logic", "free logic", "non-denoting terms", "first-order logic"]
+homepage = "https://github.com/moenarch-research/free-logic"
+license = "Apache-2.0"
+licenseFiles = ["LICENSE"]
+defaultTargets = ["FreeLogic"]
+testDriver = "FreeLogicTest"
+lintDriver = "batteries/runLinter"
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.1"
+
+[[lean_lib]]
+name = "FreeLogic"
+
+[[lean_lib]]
+name = "FreeLogicTest"
+globs = ["FreeLogicTest.+"]
