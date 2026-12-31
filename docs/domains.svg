@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 210" width="440" height="210" role="img" aria-label="A large region with three points. Mercury and Neptune lie in a smaller region inside it, Vulcan lies outside the smaller one.">
+<rect x="10" y="10" width="420" height="190" rx="18" fill="var(--panel)" stroke="var(--line)" stroke-width="2"/>
+<rect x="28" y="62" width="250" height="118" rx="16" fill="none" stroke="var(--accent)" stroke-width="2.5"/>
+<text x="26" y="38" style="text-anchor:start;fill:var(--soft);font-size:15px">what the names stand for</text>
+<text x="44" y="88" style="text-anchor:start;fill:var(--accent);font-size:15px">what exists</text>
+<circle cx="95" cy="122" r="6" fill="var(--ink)"/><text x="95" y="150" style="font-size:16px">Mercury</text>
+<circle cx="205" cy="122" r="6" fill="var(--ink)"/><text x="205" y="150" style="font-size:16px">Neptune</text>
+<circle cx="355" cy="122" r="6" fill="none" stroke="var(--mark)" stroke-width="2.5"/><text x="355" y="150" style="font-size:16px">Vulcan</text>
+</svg>
