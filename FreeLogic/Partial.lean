@@ -101,6 +101,8 @@ structure Describes (e : D → M) (E : Set M) : Prop where
 
 variable {P} {e : D → M}
 
+/-- If `P` describes a model with strict functions, a term has the value `d` in `P` iff it has the
+value `e d` in the model. -/
 theorem Describes.value_iff (h : P.Describes e E) (hE : Strict L E) {v : Fin n → D}
     {t : L.Term (Fin n)} {d : D} : P.Value v t d ↔ t.realize (fun i => e (v i)) = e d := by
   induction t generalizing d with
@@ -194,6 +196,7 @@ theorem strict_toStructure :
     rw [dite_eq_right hx] at hd
     cases hd
 
+/-- A partial structure describes the model with one additional object. -/
 theorem describes_toStructure :
     letI := P.toStructure
     P.Describes some (Set.range (some : D → Option D)) := by
