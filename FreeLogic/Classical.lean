@@ -129,6 +129,7 @@ section Relativize
 
 variable [L.Structure M]
 
+/-- A term keeps its value in the extended signature. -/
 theorem realize_liftTerm (t : L.Term (Fin n)) (E : Set M) (v : Fin n → M) :
     letI := existenceStructure E
     (liftTerm t).realize (Sum.elim (default : Empty → M) v) = t.realize v := by
@@ -136,6 +137,7 @@ theorem realize_liftTerm (t : L.Term (Fin n)) (E : Set M) (v : Fin n → M) :
   rw [liftTerm, LHom.realize_onTerm, Term.realize_relabel]
   rfl
 
+/-- The added atomic formula is true iff the value of the term is in the inner domain. -/
 theorem realize_existsFormula (t : L.Term (Fin n)) (E : Set M) (v : Fin n → M) :
     letI := existenceStructure E
     (existsFormula t).Realize (default : Empty → M) v ↔ t.realize v ∈ E := by
@@ -172,6 +174,7 @@ end Relativize
 def conjList (l : List (Formula L n)) : Formula L n :=
   l.foldr Formula.and falsum.not
 
+/-- A conjunction is true iff all its members are; the empty conjunction is true. -/
 theorem holds_conjList [L.Structure M] {l : List (Formula L n)} :
     (conjList l).Holds S E v ↔ ∀ φ ∈ l, φ.Holds S E v := by
   induction l with

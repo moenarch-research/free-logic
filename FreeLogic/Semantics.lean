@@ -116,28 +116,34 @@ variable {φ ψ : Formula L n}
 @[simp] theorem holds_iff : (φ.iff ψ).Holds S E v ↔ (φ.Holds S E v ↔ ψ.Holds S E v) := by
   simp only [Formula.iff, holds_and, holds_imp]; tauto
 
+/-- An existential formula is true iff something in the inner domain satisfies it. -/
 @[simp] theorem holds_ex {φ : Formula L (n + 1)} :
     φ.ex.Holds S E v ↔ ∃ x ∈ E, φ.Holds S E (Fin.snoc v x) := by
   simp [Formula.ex]
 
 end Connectives
 
+/-- In the positive variant an identity is true iff the two values are the same. -/
 @[simp]
 theorem holds_equal_positive {s t : L.Term (Fin n)} :
     (equal s t).Holds .positive E v ↔ s.realize v = t.realize v := by
   simp [Holds]
 
+/-- In the negative variant an identity is true iff the two values are the same and exist. -/
 @[simp]
 theorem holds_equal_negative {s t : L.Term (Fin n)} :
     (equal s t).Holds .negative E v ↔ s.realize v = t.realize v ∧ s.realize v ∈ E := by
   simp only [Holds, Variant.admits_negative]
   exact ⟨fun h => ⟨h.1, h.2.1⟩, fun h => ⟨h.1, h.2, h.1 ▸ h.2⟩⟩
 
+/-- In the positive variant a relational formula is true iff the relation holds of the values. -/
 @[simp]
 theorem holds_rel_positive {k : ℕ} {R : L.Relations k} {ts : Fin k → L.Term (Fin n)} :
     (rel R ts).Holds .positive E v ↔ Structure.RelMap R fun i => (ts i).realize v := by
   simp [Holds]
 
+/-- In the negative variant a relational formula is true iff the relation holds of the values and
+they all exist. -/
 @[simp]
 theorem holds_rel_negative {k : ℕ} {R : L.Relations k} {ts : Fin k → L.Term (Fin n)} :
     (rel R ts).Holds .negative E v ↔
@@ -171,6 +177,7 @@ theorem holds_lift (φ : Formula L n) (v : Fin n → M) (x : M) :
     φ.lift.Holds S E (Fin.snoc v x) ↔ φ.Holds S E v := by
   simp [lift, holds_subst]
 
+/-- The formula `φ(t)` is true iff `φ` is true when the last variable has the value of `t`. -/
 @[simp]
 theorem holds_inst (φ : Formula L (n + 1)) (t : L.Term (Fin n)) (v : Fin n → M) :
     (φ.inst t).Holds S E v ↔ φ.Holds S E (Fin.snoc v (t.realize v)) := by
